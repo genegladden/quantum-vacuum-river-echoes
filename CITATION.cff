@@ -7,6 +7,16 @@ authors:
     given-names: Gene Eliot
 version: "1.0.0"
 date-released: "2026-12-23"
+doi: 10.5281/zenodo.25613823
+repository-code: "https://github.com/genegladden/quantum-vacuum-river-echoes"
+url: "https://zenodo.org/records/25613823"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25613823
+    description: "Version 1.0.0 archive on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25613822
+    description: "Concept DOI representing all versions on Zenodo"
 license:
   - MIT
   - CC-BY-4.0
@@ -35,3 +45,8 @@ preferred-citation:
       given-names: Gene Eliot
   year: 2026
   month: 12
+  version: "1.0.0"
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25613823
+  url: "https://doi.org/10.5281/zenodo.25613823"

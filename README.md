@@ -1,9 +1,12 @@
 # Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613822.svg)](https://doi.org/10.5281/zenodo.25613822)
+
 **Author:** Gene Eliot Gladden (Independent Researcher, Issaquah, WA, USA)
 **Date:** December 23, 2026
 **Version:** 1.0.0
 **Format:** Two-column REVTeX 4-2 preprint (`aps,prd,twocolumn`), 14 pages. The compiled paper is `main.pdf`.
+**Archive DOI:** [10.5281/zenodo.25613823](https://doi.org/10.5281/zenodo.25613823) (v1.0.0) · [10.5281/zenodo.25613822](https://doi.org/10.5281/zenodo.25613822) (all versions)
 
 ## Summary
 
@@ -99,10 +102,16 @@ Code (all files in `code/` and the `Makefile`) is released under the MIT License
 
 ```bibtex
 @misc{gladden2026riverechoes,
-  author = {Gladden, Gene Eliot},
-  title  = {Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints},
-  year   = {2026},
-  month  = dec,
-  note   = {Preprint, version 1.0.0}
+  author    = {Gladden, Gene Eliot},
+  title     = {Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25613823},
+  url       = {https://doi.org/10.5281/zenodo.25613823},
+  note      = {Preprint, version 1.0.0}
 }
 ```
+
+To cite all versions (always resolving to the latest release), use DOI [10.5281/zenodo.25613822](https://doi.org/10.5281/zenodo.25613822).

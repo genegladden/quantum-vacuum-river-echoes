@@ -1,0 +1,33 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+mainNotes.bib
+# main.pdf is tracked on purpose: readers can open the compiled preprint directly.
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Script outputs written next to the code
+code/results_summary.json
+code/figures/
+
+# Large public GWOSC 4096 s strain files (download with code/fetch_gwosc_data.py)
+code/data/*-4096.txt.gz
+code/data/*.part
+
+# OS files
+.DS_Store
+Thumbs.db

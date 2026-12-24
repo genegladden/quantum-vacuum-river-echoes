@@ -1,0 +1,31 @@
+{
+  "title": "Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Unified preprint and reproducible Python and MATLAB/GNU Octave code for the Quantum Vacuum River Hypothesis, treated as an effective theory. The Gullstrand-Painleve river metric and its superfluid Gross-Pitaevskii / Madelung acoustic-metric foundation reproduce Schwarzschild general relativity by coordinate identity. The Bogoliubov dispersion is confronted with LHAASO GRB 221009A, which falsifies a uniform proton-mass condensate by a factor 4.91e12. The rotating case is written as the Doran-Kerr river, and an Einstein-aether coupling supplies spin-2 gravitational waves.</p><p>Ringdown echo templates are computed with the Schwarzschild Regge-Wheeler barrier and with the exact Kerr Sasaki-Nakamura (l=2, m=2, s=-2) barrier, and are tested on public GWOSC LIGO strain for GW150914 and a 12-event GWTC-1/2.1/3 stack, including Bayesian evidence and posteriors. With Schwarzschild-barrier templates the stack excludes the lossless dispersive core and the unattenuated Boltzmann horizon. With the exact Kerr barrier, the Hawking-temperature Boltzmann horizon survives O1-O3 (alpha_Boltz,90 &lt; 2.33 at the Planck delay), while super-Hawking reflection and large frequency-independent reflectivity are constrained.</p><p>License: the code is released under the MIT License; the paper, figures, and documentation are released under CC BY 4.0. The large 4096 s GWOSC strain files are not bundled; code/fetch_gwosc_data.py downloads them and checks SHA-256 checksums.</p>",
+  "creators": [
+    {
+      "name": "Gladden, Gene Eliot",
+      "affiliation": "Independent Researcher, Issaquah, WA, USA"
+    }
+  ],
+  "keywords": [
+    "Quantum Vacuum River Hypothesis",
+    "Gullstrand-Painleve coordinates",
+    "analogue gravity",
+    "superfluid vacuum",
+    "acoustic metric",
+    "Lorentz invariance violation",
+    "Kerr black holes",
+    "Sasaki-Nakamura equation",
+    "black-hole echoes",
+    "gravitational-wave ringdown",
+    "LIGO",
+    "GWOSC"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "access_right": "open",
+  "language": "eng",
+  "publication_date": "2026-12-23"
+}

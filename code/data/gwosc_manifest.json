@@ -1,0 +1,310 @@
+{
+  "GW200129_065458": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1264316101-32.txt.gz",
+      "bytes": 1358982,
+      "sha256": "080d25715072161a090d4601aa4756e692ac474829d92cf532e80dc4ee699d1b"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1264316101-32.txt.gz",
+      "bytes": 1340422,
+      "sha256": "634513cbb31d7dc0a4d91ae5e84631ca5e100505cab73e7c84937aa41b4d812b"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1264314069-4096.txt.gz",
+      "bytes": 173615265,
+      "sha256": "ba6b240e645d93e9d99f976fc38af743ed7df8e33ce67e3adf94ddda0d8e23ab"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1264314069-4096.txt.gz",
+      "bytes": 171384633,
+      "sha256": "dc2e55eee4a3af612a973099ca76e7b035769c23f3034da79cce2166413375fc"
+    }
+  },
+  "GW190521_074359": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242459842-32.txt.gz",
+      "bytes": 1358309,
+      "sha256": "dd7883868ef004e60cf9752d5646eb2857b9609da12759286788ee32059800b5"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242459842-32.txt.gz",
+      "bytes": 1338554,
+      "sha256": "c2df44e9a6448f6a005929ce48792ecea7e1779668197603c5b3503df185870c"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242457810-4096.txt.gz",
+      "bytes": 173647187,
+      "sha256": "8d0769d6d5d50305ed58628ae7700feb897086a535f0043fdbf65c04574733c1"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242457810-4096.txt.gz",
+      "bytes": 171103239,
+      "sha256": "20f5c3d229cc131c66331c2a135e81b30753be5b0040d56e44e54f186e05ae6e"
+    }
+  },
+  "GW150914": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1126259447-32.txt.gz",
+      "bytes": 1286320,
+      "sha256": "fefe8717306109460b6c9cff74da6beb9e80ee624824b4b09bdd2c54ce9b4dfc"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1126259447-32.txt.gz",
+      "bytes": 1219514,
+      "sha256": "43d30a710d6ed4a8f27d13f45182f3825cbe99f87287b518618c8ff0e25e0d7c"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1126257415-4096.txt.gz",
+      "bytes": 164479356,
+      "sha256": "5097fe337fbf7fb2ce4873689981b34e4e6c5bdd91dfa728f9a6c3b858396a6b"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1126257415-4096.txt.gz",
+      "bytes": 155863181,
+      "sha256": "30d3359c856b8d2a54b2fa75912d8a274bc0da46ff0be1ef9f4929feeedb9e23"
+    }
+  },
+  "GW200224_222234": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1266618157-32.txt.gz",
+      "bytes": 1367615,
+      "sha256": "23a500f7bca91d919290c67cd45bbcfa028ee39e40bbd0ff0797ed56aa6e7d47"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1266618157-32.txt.gz",
+      "bytes": 1339237,
+      "sha256": "c01a84a76edb987fc924194ac7b9ad8cfff410e0dcc097ac311bf0f016a34764"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1266616125-4096.txt.gz",
+      "bytes": 174843072,
+      "sha256": "af8cbc91a0511144a2af1f5527cefafd251b8312c6549c475789213f3ffd5fb3"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1266616125-4096.txt.gz",
+      "bytes": 171312710,
+      "sha256": "a5f485556a0f711badde6c9d90aaf8e0a689025c186c108ca1d621c274dcc0d8"
+    }
+  },
+  "GW190412": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1239082247-32.txt.gz",
+      "bytes": 1334687,
+      "sha256": "b9713b0ec82b6a1549560f5376f81ae16c4f462f9299736cd6dbfe9f89e7829d"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1239082247-32.txt.gz",
+      "bytes": 1337725,
+      "sha256": "f9f03a53deb7c2991faadb0d0f478326cf86933db6fb0e48fb8b8b803c63f1e7"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1239080215-4096.txt.gz",
+      "bytes": 116403195,
+      "sha256": "1fc80ba39e8af7da6d8a00f12bcd14a18e26a03d329bc8654a6c2de103c539cb"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1239080215-4096.txt.gz",
+      "bytes": 171189265,
+      "sha256": "389f5238aec127acaefe306002245d264776cad2c64124853b494d1537ea7eb0"
+    }
+  },
+  "GW200311_115853": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1267963136-32.txt.gz",
+      "bytes": 1358726,
+      "sha256": "3774c12a16633fc9862a5e9f2d3d08c5ca1a9619eb6a96e9372fe7397285f6bd"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1267963136-32.txt.gz",
+      "bytes": 1340128,
+      "sha256": "d2bd6391985744fd1f5acd4e4c575ca0b2b3cf06944405ab0561906c1b730021"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1267961104-4096.txt.gz",
+      "bytes": 173875211,
+      "sha256": "0de21e48b8c9a5046b2904d4f6e64403f82bdf53386717120e339e0e85e8a8a5"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1267961104-4096.txt.gz",
+      "bytes": 137815099,
+      "sha256": "5c7b8a961d83dc04b309ae19880f2b9438984b0dc1696ee8b480f04a2670ac9e"
+    }
+  },
+  "GW191204_171526": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1259514928-32.txt.gz",
+      "bytes": 1351530,
+      "sha256": "e1af2e977dd3b7fb699a03e91243d3c6a52077db3fc61fc9be46cf8f3f7c9910"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1259514928-32.txt.gz",
+      "bytes": 1350821,
+      "sha256": "e9a4727aec6f2cf7d390b99eea059f697c2aab5cd61f28d92f23853ee0e54463"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1259512896-4096.txt.gz",
+      "bytes": 173128784,
+      "sha256": "b26c15b590ce1e06d29e22e0f72c777a15fcb30e53be70d09c0ba4f834da8e55"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1259512896-4096.txt.gz",
+      "bytes": 168780083,
+      "sha256": "80dd75eb00c1a7c0000d4ea6ff3f5c1e90e102034cadd3df8ffd751a1a7decc6"
+    }
+  },
+  "GW191109_010717": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1257296840-32.txt.gz",
+      "bytes": 1352488,
+      "sha256": "4dbf12f856f837683abae71d0d0e4718b939474934250f0a4b88649f5bdfe9f2"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1257296840-32.txt.gz",
+      "bytes": 1361054,
+      "sha256": "f23f0ce6e6c1bcdaf5a0f98af158857340d0f53a38c0827f11f9338426f1941f"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1257294808-4096.txt.gz",
+      "bytes": 170362427,
+      "sha256": "d32385a1363954979fd3b0d47c6c9c680e858370a1899139c72e73adda3f8703"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1257294808-4096.txt.gz",
+      "bytes": 173918204,
+      "sha256": "4c93c4d9cea0914ec3432d39c3d174311b3c13e1a4ffbbf6262fc3a87fe99397"
+    }
+  },
+  "GW170814": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1186741846-32.txt.gz",
+      "bytes": 1283060,
+      "sha256": "091f0b71beab1957c4cc51480248a1ff844bd2712bb9b31e7d48901afc18f064"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1186741846-32.txt.gz",
+      "bytes": 1288972,
+      "sha256": "0745a7049c896403d76c894601310335101a83ca5df6e69694ad66834fed4825"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1186739814-4096.txt.gz",
+      "bytes": 164041624,
+      "sha256": "f830b0af6347bb66e472aa0abeb86e4ddc4fb7da683b465875b11b7a6c2c362c"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1186739814-4096.txt.gz",
+      "bytes": 164786740,
+      "sha256": "58c4b4bb26e7398ba2144c4aa2ddce6193f8e34c9d03074a15d1a20f16fc6769"
+    }
+  },
+  "GW190828_063405": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1251009248-32.txt.gz",
+      "bytes": 1355085,
+      "sha256": "3a996a40baf79d54345339cb010f5e3d9411cfa38c2742b723a8ba19afaa2603"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1251009248-32.txt.gz",
+      "bytes": 1336840,
+      "sha256": "c624bf095c8fb0c28371a66928c8dcb79def4cc7b7338463329942305c27f6f6"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1251007216-4096.txt.gz",
+      "bytes": 173364436,
+      "sha256": "681667c712bf3e628947bfda03b79ce9bedc7273b39ddceb3ad964ed14f08565"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1251007216-4096.txt.gz",
+      "bytes": 171097832,
+      "sha256": "36254bb88e94c3aa95f3aa7ce6195a26886c6eb2d8bfac6292f2869dbb709138"
+    }
+  },
+  "GW190519_153544": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242315347-32.txt.gz",
+      "bytes": 1362088,
+      "sha256": "9f5694797cda83e3ba4297526bf8df3d2ae66a0a66fe04961cd3ddd4dc802567"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242315347-32.txt.gz",
+      "bytes": 1339931,
+      "sha256": "1ede1a9b209cb743044977f0cfa3fb82d7bf97bb23dc4875e41e6520c72c4511"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242313315-4096.txt.gz",
+      "bytes": 173896573,
+      "sha256": "61d1ef22b753806ffe6c007057e3fb5d2d5c96af9048aa4b54cfb2eca8813881"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242313315-4096.txt.gz",
+      "bytes": 124984767,
+      "sha256": "28a4933c2f72085998ce5928cf7c9a5fe1416b0a7cbb3efa9c24d17fb27522b8"
+    }
+  },
+  "GW170608": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1180922479-32.txt.gz",
+      "bytes": 1290141,
+      "sha256": "7be47ecd6ea89e0257c03ab615ab371da19f2fa645388b9ee1f124ab8446b61f"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1180922479-32.txt.gz",
+      "bytes": 1279919,
+      "sha256": "d91de5abefe60567ede68cab2f4bc9e27be2b3a52fb2e697defeadee45d8a725"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1180920447-4096.txt.gz",
+      "bytes": 164558721,
+      "sha256": "29f0051c4f1cc1071378818ab993a1bf0c1b6f478010128f0085ba253dc35c1d"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1180920447-4096.txt.gz",
+      "bytes": 163537826,
+      "sha256": "8eb243ff8d857d7c6b61dee046a21a33a0778f2846f3f6b993969123912d7074"
+    }
+  },
+  "GW190408_181802": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1238782685-32.txt.gz",
+      "bytes": 1333805,
+      "sha256": "6f9b2278fdac013ce4a4fab7dddddbca1dea6ea5451045ac6f633864c28acf23"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1238782685-32.txt.gz",
+      "bytes": 1340739,
+      "sha256": "23c510604b3e7c8ed029a02e86eaf5d137be371714110f2d5549ad2a9076224c"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1238780653-4096.txt.gz",
+      "bytes": 170570525,
+      "sha256": "a3e6e0d40332db1c29a4f753f8a5df9ce3cba0158c1e5f34ec8e4822bc931022"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1238780653-4096.txt.gz",
+      "bytes": 171306866,
+      "sha256": "45f62f685f1fc20fbc4a803c7f59de5aed526cb1019baee8bbe014abfe1660f6"
+    }
+  },
+  "GW190521": {
+    "h1_32": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242442952-32.txt.gz",
+      "bytes": 1359493,
+      "sha256": "cbd3588e77ad0f785a29b59438677da6875731ea871a3d46a28cd5c63d2f4ffa"
+    },
+    "l1_32": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242442952-32.txt.gz",
+      "bytes": 1337447,
+      "sha256": "2b75e9e8d938d7a0e0c710658964407fb8b976ca570ffe1cc0f39b14935a46ae"
+    },
+    "h1_4096": {
+      "file": "H-H1_GWOSC_4KHZ_R1-1242440920-4096.txt.gz",
+      "bytes": 173679307,
+      "sha256": "c0283195c4b02393eb7aaa8fedf629655092c087daf1cab8cd5d19b0c646b698"
+    },
+    "l1_4096": {
+      "file": "L-L1_GWOSC_4KHZ_R1-1242440920-4096.txt.gz",
+      "bytes": 171178631,
+      "sha256": "dc9481fc8a4f1a9c2d4c87ab48a273c2fb4ec12a7dca77231422abe7ca1894ca"
+    }
+  }
+}

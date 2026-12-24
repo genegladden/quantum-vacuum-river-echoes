@@ -1,0 +1,538 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints}, pdfauthor={Gene Eliot Gladden}, pdfsubject={Preprint formalizing the Quantum Vacuum River Hypothesis}}
+
+\begin{document}
+
+\title{Superfluid Acoustic-Metric River Model: Kerr Scattering, LHAASO Dispersion Bounds, and Multi-Event LIGO Echo Constraints}
+
+\author{Gene Eliot Gladden}
+\affiliation{Independent Researcher, Issaquah, WA, USA}
+\date{December 23, 2026}
+
+\begin{abstract}
+The Quantum Vacuum River Hypothesis models gravitational attraction as an inward flow of a zero-steady-viscosity quantum vacuum energy field, $v(r) = \sqrt{2G_{\mathrm{eff}}M/r}$. Here it is treated as an effective theory whose predictions are required to reproduce general relativity (GR) wherever GR is tested, and whose distinctive near-horizon consequences are confronted with public data. Linearizing a Gross--Pitaevskii / Madelung superfluid condensate yields the Unruh acoustic metric, identical to Schwarzschild GR in Gullstrand--Painlev\'e coordinates, reproducing solar starlight bending ($1.7515''$), Mercury's perihelion advance ($42.983''/\text{century}$), GPS clock drift ($+38.61\,\mu\text{s/day}$), and the horizon waterfall. Steady spherical continuity fixes $\rho \propto r^{-3/2}$ with repulsive quantum pressure $Q(r) = +3\hbar^2/(32m_* r^2)$ and quadratic Bogoliubov dispersion. The LHAASO limit from GRB~221009A falsifies a uniform proton-mass condensate by $4.91 \times 10^{12}\times$ and requires $m_* c^2 > 3.663 \times 10^{11}\,\text{GeV}$ ($\xi_{\mathrm{h}} < 2.694 \times 10^{-28}\,\text{m}$). The rotating case is written in Doran coordinates as a six-component Lorentz bivector, and an Einstein--aether coupling of the river four-velocity supplies transverse-traceless spin-2 waves, with GW170817 restricting $-5.995 \times 10^{-15} < c_{13} < +1.332 \times 10^{-15}$. For ringdown echoes, the exact Kerr Sasaki--Nakamura $(l=2,m=2,s=-2)$ barrier acts as a high-pass filter: across 12 GWTC-1/2.1/3 binary-black-hole remnants it raises $|R_{\mathrm{BH}}|$ by $6\times$--$21\times$ and lowers the predicted Boltzmann first-echo ratio $A_1/A_0$ by $3.3\times$--$3.6\times$, to $0.032$--$0.060$. On official GWOSC strain, no echo excess is found. With the Schwarzschild-barrier templates, the 12-event coherent stack excludes both the lossless dispersive core ($\alpha_{90} < 0.165$) and the unattenuated Boltzmann horizon ($\alpha_{\mathrm{Boltz},90} < 0.475$ at the Planck delay). With the exact Kerr barrier, the 12-event Bayesian analysis no longer excludes the Hawking-temperature Boltzmann horizon ($\alpha_{\mathrm{Boltz},90} < 2.33$ Planck, $< 2.25$ blind), while universal reflectivity is bounded by $|R_{\mathrm{H}}|_{90} < 0.203$ (Planck) and the effective horizon temperature by $T_{\mathrm{eff}}/T_{\mathrm{H}} < 1.08$ (Planck), ruling out super-Hawking reflection $T_{\mathrm{eff}} > 1.5\,T_{\mathrm{H}}$. A decisive test of the exact Kerr--Boltzmann branch requires O4/O5 stacking or third-generation detectors. Python and GNU Octave implementations agree to better than $10^{-11}$ in every suite.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The river model of black holes writes the Schwarzschild geometry in Gullstrand--Painlev\'e coordinates, in which flat spatial slices flow inward at the Newtonian escape speed $v(r) = \sqrt{2GM/r}$ \cite{painleve1921, gullstrand1922, hamilton2008}. The Quantum Vacuum River Hypothesis takes this kinematic picture as a physical model: empty space is treated as a zero-steady-viscosity quantum vacuum energy field flowing radially inward toward localized mass-energy. The flow couples universally to all localized energy ($E/c^2$), as required by the MICROSCOPE result $\eta(\mathrm{Ti,Pt}) = [-1.5 \pm 2.3(\text{stat}) \pm 1.5(\text{syst})] \times 10^{-15}$ \cite{touboul2022} and by dual-species atom interferometry at the $10^{-12}$ level \cite{asenbaum2020}, while electron-spin magnetism, chemical bonds, and atmospheric drag remain separate electromagnetic interactions (Fig.~\ref{fig:panels1-4}).
+
+The purpose of this paper is to state the model as an effective theory and to test its distinctive predictions against public observations. Section~\ref{sec:gp} records the exact GR consistency checks. Section~\ref{sec:superfluid} gives the superfluid acoustic-metric foundation and the LHAASO dispersion bound. Section~\ref{sec:kerr} extends the river to rotating black holes and introduces an effective coupling that carries spin-2 gravitational waves. Section~\ref{sec:cavity} compares the Schwarzschild Regge--Wheeler barrier with the exact Kerr Sasaki--Nakamura barrier. Section~\ref{sec:obs} reports three observational analyses on official LIGO strain from the Gravitational Wave Open Science Center (GWOSC): a single-event GW150914 search, a 12-event GWTC-1/2.1/3 coherent stack, and a 12-event Bayesian analysis with the exact Kerr barrier. Section~\ref{sec:branches} summarizes which branches are falsified and which survive, together with the numerical reproducibility checks, and Sec.~\ref{sec:concl} lists open problems. The scope is restricted to relativistic gravitational physics and its observational tests.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/panel_1_atomic_cutaway.png}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/panel_2_vacuum_drop.png}
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/panel_3_atmospheric_drop.png}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/panel_4_atom_race.png}
+\end{minipage}
+\caption{\textbf{Panels 1--4:} Panel 1---atomic cutaway: vacuum river streamlines traversing an atom, coupling universally to all localized mass-energy ($E/c^2$) while electron spin governs magnetism and chemistry. Panel 2---pure vacuum drop: with aerodynamic drag removed, hammer and feather accelerate side by side at identical rates. Panel 3---Earth atmosphere drop: electromagnetic collisions with air molecules slow the feather while the hammer outpaces it. Panel 4---ultra-high-vacuum atom race: interferometry \cite{asenbaum2020} and space-based free-fall tests \cite{touboul2022} confirm universal coupling down to $10^{-15}$.}
+\label{fig:panels1-4}
+\end{figure*}
+
+\section{Gullstrand--Painlev\'e River Metric and Exact GR Consistency}
+\label{sec:gp}
+
+Inserting $v(r) = \sqrt{2G_{\mathrm{eff}}M/r}$ into the equatorial Gullstrand--Painlev\'e line element gives
+\begin{equation}
+\begin{split}
+ds^2 &= -c^2 dt^2 + [dr + v(r)dt]^2 + r^2 d\phi^2, \\
+v(r) &= \sqrt{2G_{\mathrm{eff}}M/r}.
+\end{split}
+\end{equation}
+The coordinate identity $dt = dt_{\mathrm{S}} - [(v/c^2)/(1 - v^2/c^2)] dr$ recovers exact Schwarzschild GR \cite{painleve1921, gullstrand1922, hamilton2008}, with numerical agreement better than $3 \times 10^{-15}$. The classical Solar System matches in Table~\ref{tab:tests} and Fig.~\ref{fig:fig5} therefore verify mathematical consistency by coordinate identity; they do not independently establish a physical medium.
+
+\begin{table*}[t]
+\centering
+\caption{Classical tests and river-metric outputs.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.13\textwidth}p{0.37\textwidth}p{0.16\textwidth}p{0.28\textwidth}}
+\toprule
+ \raggedright Classical test & \raggedright River-metric equation / method & \raggedright Output (Python and MATLAB) & \raggedright GR / observational benchmark \tabularnewline
+\midrule
+ \raggedright \textbf{Solar starlight bending} & \raggedright Exact GP null geodesic $d\alpha/dt = (c\,\cos\alpha)/r + \sin\alpha\,\cos\alpha(dv/dr - v/r)$, RK4 from $200\,R_{\odot}$ ($2000\,R_{\odot}$: $1.7513''$). & \raggedright $1.7515\,\text{arcsec}$ & \raggedright $1.7512''$ (GR limb); Cassini $\gamma - 1 = (2.1 \pm 2.3) \times 10^{-5}$ \cite{bertotti2003} \tabularnewline
+ \raggedright \textbf{Mercury perihelion advance} & \raggedright 50-orbit RK4 proper-time geodesic $d^2r/d\tau^2 = v(dv/dr) + (L^2/r^3)[1 - 3v^2/(2c^2)]$. & \raggedright $42.983''/\text{cy}$ & \raggedright $42.9826''/\text{century}$ (exact GR) \tabularnewline
+ \raggedright \textbf{GPS clock drift} & \raggedright Circular-orbit proper time $d\tau/dt = \sqrt{1 - (v^2 + v_{\mathrm{orb}}^2)/c^2}$ (mean $R_{\oplus} = 6371\,\text{km}$). & \raggedright $+38.61\,\mu\text{s/day}$ & \raggedright $\sim +38.5$--$38.6\,\mu\text{s/day}$ \tabularnewline
+ \raggedright \textbf{$10\,M_{\odot}$ black-hole horizon} & \raggedright $r_{\mathrm{s}} = 2G_{\mathrm{eff}}M/c^2 = 29.5334\,\text{km}$ (CODATA $G$, $M_{\odot}$; $29.5325\,\text{km}$ with IAU nominal $(GM)_{\odot}$). & \raggedright $v(r_{\mathrm{s}})/c = 1.000000$ & \raggedright Exact Schwarzschild horizon \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:tests}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_5_curved_river_geodesic_dashboard.png}
+\caption{\textbf{Curved river geodesics and proton-scale dispersion.} (1) Solar starlight deflection ($1.7515''$). (2) 50-orbit Mercury perihelion shift ($42.983''/\text{century}$) and GPS check ($+38.61\,\mu\text{s/day}$). (3) Radial river speed $v(r)/c$ reaching $1.000$ at $r = r_{\mathrm{s}}$. (4) Gradient-coupled photon lag near a $10\,M_{\odot}$ black hole [$\xi = 1$, $L_{\mathrm{q}} = h/(m_{\mathrm{p}}c) = 1.32141 \times 10^{-15}\,\text{m}$]: $3.423 \times 10^{-15}\,\mu\text{s}$ at $b = 2.65\,r_{\mathrm{s}}$ ($6.53\times$ the value at $6.42\,r_{\mathrm{s}}$). The proton-scale length in this panel uses Planck's constant $h$; the superfluid healing length of Sec.~\ref{sec:superfluid} uses the reduced constant, $\xi_{\mathrm{h}} = \hbar/(2m_* c)$, so the two scales differ by $2\pi$.}
+\label{fig:fig5}
+\end{figure*}
+
+\section{Superfluid Acoustic-Metric Foundation and LHAASO Dispersion Bounds}
+\label{sec:superfluid}
+
+To give the river flow a microscopic field-theoretic foundation, the vacuum is modeled as a zero-viscosity Bose--Einstein superfluid condensate $\Psi(\mathbf{x}, t)$ of constituent mass $m_*$, governed by the Gross--Pitaevskii (GP) action, with covariant relativistic $P(X)$ counterpart $S_{\mathrm{rel}} = \int d^4 x \sqrt{-g}\, P(X)$, $X = -\tfrac{1}{2}g^{\mu\nu}\partial_{\mu}\Theta\partial_{\nu}\Theta$:
+\begin{equation}
+\begin{split}
+S_{\mathrm{GP}} = \int d^3 x \, dt \bigg[ &\left(\frac{i\hbar}{2}\right)(\Psi^*\partial_t \Psi - \Psi\partial_t \Psi^*) \\
+&- \left(\frac{\hbar^2}{2m_*}\right)|\nabla\Psi|^2 - U(|\Psi|^2) \\
+&- V_{\mathrm{ext}}|\Psi|^2 \bigg].
+\end{split}
+\end{equation}
+The Madelung decomposition $\Psi = \sqrt{\rho}\exp(i\theta/\hbar)$ with $\mathbf{v} = \nabla\theta/m_*$ yields continuity $\partial_t \rho + \nabla\cdot(\rho\mathbf{v}) = 0$ and the Euler equation with quantum pressure $Q(\rho) = -(\hbar^2/2m_*)(\nabla^2\sqrt{\rho})/\sqrt{\rho}$. Linearizing long-wavelength perturbations ($Q \to 0$) produces the Unruh acoustic metric $ds_{\mathrm{ac}}^2 = (\rho_0/c_{\mathrm{s}})[-c_{\mathrm{s}}^2 dt^2 + (d\mathbf{x} - \mathbf{v}_0 dt)^2]$ \cite{unruh1981, visser1998, barcelo2011}, which equals the Gullstrand--Painlev\'e river metric when $c_{\mathrm{s}} = c$ and $v(r) = \sqrt{2GM/r}$.
+
+Steady spherical inflow $\rho_0(r) r^2 v(r) = \text{const}$ fixes $\rho_0(r) = \rho_{\mathrm{s}}(r_{\mathrm{s}}/r)^{3/2}$. Since $\nabla^2(r^{-3/4}) = -(3/16)r^{-11/4}$, the quantum pressure is strictly repulsive,
+\begin{equation}
+Q(r) = +\frac{3\hbar^2}{32 m_* r^2} = \frac{3}{8} m_* c^2 \left(\frac{\xi_{\mathrm{h}}}{r}\right)^2,
+\end{equation}
+and overtakes the classical kinetic inflow $K(r) = \tfrac{1}{2}m_* c^2 (r_{\mathrm{s}}/r)$ at the quantum-core balance radius $r_{\mathrm{core}} = (3/4)\xi_{\mathrm{h}}^2/r_{\mathrm{s}}$.
+
+Retaining $Q(\rho)$ in a locally uniform background gives the exact CPT- and parity-even Bogoliubov dispersion relation
+\begin{equation}
+\begin{split}
+\omega_{\mathrm{loc}}^2 &= c^2 k^2 (1 + \xi_{\mathrm{h}}^2 k^2), \qquad \xi_{\mathrm{h}} \equiv \frac{\hbar}{2m_* c}, \\
+E_{\mathrm{QG},2} &= 2m_* c^2 = \frac{\hbar c}{\xi_{\mathrm{h}}}, \\
+(v_{\mathrm{g}} - c)/c &\approx +\tfrac{3}{2}\left(E/E_{\mathrm{QG},2}\right)^2.
+\end{split}
+\end{equation}
+LHAASO's 95\% CL quadratic Lorentz-invariance-violation limit from GRB~221009A, $E_{\mathrm{QG},2} > 6 \times 10^{-8}\,E_{\mathrm{Pl}} = 7.325 \times 10^{11}\,\text{GeV}$ \cite{cao2024}, imposes $m_* c^2 > 3.663 \times 10^{11}\,\text{GeV}$ and $\xi_{\mathrm{h}} < 2.694 \times 10^{-28}\,\text{m}$ on a uniform condensate. A uniform proton-scale condensate ($\xi_{\mathrm{h}} = L_{\mathrm{q}}$, $E_{\mathrm{QG},2} = 0.1493\,\text{GeV}$) is therefore falsified by a factor $4.91 \times 10^{12}$ (Fig.~\ref{fig:fig6}). Two branches remain: (A) an ultra-high-energy condensate scale, $m_* c^2 \gtrsim 4 \times 10^{11}\,\text{GeV}$ up to $M_{\mathrm{Pl}}$; or (B) dispersion coupled strictly to spatial gradients $|\mathrm{d}v/\mathrm{d}r|$ through $c_{\mathrm{eff}} = c[1 - \xi(E_{\mathrm{loc}}/E_{\mathrm{nuc}})(L_{\mathrm{q}}/c)|\mathrm{d}v/\mathrm{d}r|]$ with $E_{\mathrm{loc}}/E_{\infty} = [1 - (v/c)\sin\alpha]^{-1}$. Branch (B) gives a photon lag of $3.423 \times 10^{-15}\,\mu\text{s}$ near a $10\,M_{\odot}$ black hole and $3.363 \times 10^{-16}\,\mu\text{s}$ across $10\,\text{Gly}$, with LHAASO linear bound $\xi < 7.69 \times 10^{20}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_6_superfluid_dispersion_and_echoes.png}
+\caption{\textbf{Superfluid continuity, Bogoliubov dispersion, and horizon echo scales.} (1) Exact $\rho \propto r^{-3/2}$ continuity profile. (2) Exact Bogoliubov $(v_{\mathrm{g}} - c)/c$ versus LHAASO GRB~221009A (red shaded region excluded). (3) Tortoise-coordinate echo delay $\Delta t_{\mathrm{echo}}$ versus black-hole mass. (4) Echo fundamental frequency $f_{\mathrm{echo}}$ across the LIGO/Virgo/KAGRA 10--1000 Hz band.}
+\label{fig:fig6}
+\end{figure*}
+
+\section{Rotating Kerr River and Spin-2 Gravitational Waves}
+\label{sec:kerr}
+
+\subsection{Doran coordinates and the Lorentz bivector twist}
+
+Doran \cite{doran2000} constructed the rotating counterpart of Gullstrand--Painlev\'e coordinates for the Kerr metric \cite{kerr1963}, and Hamilton and Lisle \cite{hamilton2008} gave it a river interpretation. In oblate spheroidal Doran coordinates $(t_{\mathrm{ff}}, r, \theta, \varphi_{\mathrm{ff}})$, with $G = c = 1$,
+\begin{equation}
+\begin{split}
+ds^2 = &-dt_{\mathrm{ff}}^2 + \left[\frac{\rho}{R} dr + \beta\frac{R}{\rho}(dt_{\mathrm{ff}} - a\sin^2\theta\, d\varphi_{\mathrm{ff}})\right]^2 \\
+&+ \rho^2 d\theta^2 + R^2 \sin^2\theta\, d\varphi_{\mathrm{ff}}^2,
+\end{split}
+\end{equation}
+where $R = \sqrt{r^2 + a^2}$, $\rho = \sqrt{r^2 + a^2\cos^2\theta}$, and $\beta(r) = \sqrt{2Mr}/R$. Horizons occur where the Hamilton--Lisle radial river speed reaches $c$, $\beta = 1$, giving $r_{\pm} = M \pm \sqrt{M^2 - a^2}$. Doran's velocity magnitude differs by the factor $R/\rho$,
+\begin{equation}
+v(r,\theta) = \beta(r)\frac{R}{\rho} = \sqrt{\frac{2GMr}{r^2 + a^2\cos^2\theta}},
+\end{equation}
+and equals $c$ on the ergosphere $r_{\mathrm{ergo}}(\theta) = M + \sqrt{M^2 - a^2\cos^2\theta}$, which lies at $2M$ at the equator for every spin.
+
+Rotation makes the Kerr river more than a velocity field: the orthonormal-frame connection coefficients are the flat-space gradient of a six-component bivector \cite{hamilton2008},
+\begin{equation}
+\omega_{km} = \alpha_k\beta_m - \alpha_m\beta_k + \varepsilon_{0kmi}\,\zeta_i, \quad \zeta = a\!\int_r^{\infty}\!\frac{\beta\, dr'}{R'^2},
+\end{equation}
+whose time--space components encode the river velocity and whose space--space components encode a twist. The twist vanishes for $a = 0$. A superfluid velocity that is the gradient of a phase is irrotational, so the rotating river cannot be represented by a single scalar phase; in a real superfluid, rotation is carried by quantized vortices. This is a structural requirement, not a derivation: no vortex lattice whose coarse-grained twist reproduces the bivector is constructed here. Table~\ref{tab:kerr} lists the horizons, ergosphere, horizon angular velocity, and axial twist for the GW150914 remnant ($M_{\mathrm{f}} = 62\,M_{\odot}$, $a_* = 0.67$) and for $a_* = 0.99$ (Fig.~\ref{fig:fig9}).
+
+\begin{table*}[t]
+\centering
+\caption{Rotating Kerr river quantities for $M = 62\,M_{\odot}$ ($M = 91.5535\,\text{km}$).}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Quantity & $a_* = 0.67$ & $a_* = 0.99$ \tabularnewline
+\midrule
+Outer horizon $r_+$ & $159.5193\,\text{km}$ & $104.4687\,\text{km}$ \tabularnewline
+Inner horizon $r_-$ & $23.5877\,\text{km}$ & $78.6383\,\text{km}$ \tabularnewline
+Ergosphere (equator / pole) & $183.1070$ / $159.5193\,\text{km}$ & $183.1070$ / $104.4687\,\text{km}$ \tabularnewline
+$\beta(r_+)$, $\beta(r_-)$ & $1.000000$, $1.000000$ & $1.000000$, $1.000000$ \tabularnewline
+Doran $v/c$ at $r_+$ (eq.\ / pole) & $1.071386$ / $1.000000$ & $1.323913$ / $1.000000$ \tabularnewline
+$\Omega_{\mathrm{H}}$ [$c^3/(GM)$] & $0.192268$ & $0.433804$ \tabularnewline
+Axial twist $\zeta(r_+)$ & $0.251276$ & $0.531081$ \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:kerr}
+\end{table*}
+
+\subsection{Spin-2 waves from an Einstein--aether coupling}
+
+A single scalar condensate carries longitudinal spin-0 phonons, whereas gravitational waves are transverse-traceless spin-2 waves that propagate at the speed of light to within a few parts in $10^{15}$ \cite{abbott2017_gw}. The Weinberg--Witten theorem \cite{weinberg1980} forbids massless spin-2 particles from arising as composite states with a Lorentz-covariant conserved stress tensor, but does not apply when fundamental Lorentz invariance is absent. A concrete Lorentz-violating framework with a dynamical metric is Einstein--aether theory \cite{jacobson2001, jacobson2007}, in which a unit timelike vector $u^{\mu}$, identified here with the river four-velocity, is coupled to $g_{\mu\nu}$:
+\begin{equation}
+\begin{split}
+S = \frac{1}{16\pi G_{\text{\ae}}} \int d^4x \sqrt{-g}\, \big[ &R - M^{\alpha\beta}{}_{\mu\nu} D_{\alpha}u^{\mu} D_{\beta}u^{\nu} \\
+&+ \lambda(g_{\alpha\beta}u^{\alpha}u^{\beta} + 1)\big],
+\end{split}
+\end{equation}
+with $M^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^{\alpha}_{\mu}\delta^{\beta}_{\nu} + c_3 \delta^{\alpha}_{\nu}\delta^{\beta}_{\mu} - c_4 u^{\alpha}u^{\beta}g_{\mu\nu}$. If $u^{\mu}$ is hypersurface-orthogonal, the theory reduces to the khronometric theory, the low-energy limit of nonprojectable Ho\v{r}ava gravity \cite{jacobson2007, blas2010}, and only $c_{14} = c_1 + c_4$, $c_{13} = c_1 + c_3$, and $c_2$ matter \cite{oost2018}. The irrotational Schwarzschild river is hypersurface-orthogonal; the twisted Kerr river is not.
+
+Linear perturbations about flat space contain spin-0, spin-1, and spin-2 modes with squared speeds \cite{foster2006, oost2018}
+\begin{equation}
+\begin{split}
+c_{\mathrm{S}}^2 &= \frac{c_{123}(2 - c_{14})}{c_{14}(1 - c_{13})(2 + c_{13} + 3c_2)}, \\
+c_{\mathrm{V}}^2 &= \frac{2c_1 - c_{13}(c_1 - c_3)}{2c_{14}(1 - c_{13})}, \qquad c_{\mathrm{T}}^2 = \frac{1}{1 - c_{13}}.
+\end{split}
+\end{equation}
+The spin-2 sector is the transverse-traceless tensor. GW170817 and GRB~170817A constrain $-3 \times 10^{-15} < c_{\mathrm{T}}/c - 1 < 7 \times 10^{-16}$ \cite{oost2018, abbott2017_gw}, which inverts exactly to
+\begin{equation}
+-5.995 \times 10^{-15} < c_{13} = c_1 + c_3 < +1.332 \times 10^{-15}.
+\end{equation}
+All parametrized post-Newtonian (PPN) parameters agree with GR except the preferred-frame parameters $\alpha_1$ and $\alpha_2$ \cite{jacobson2007, foster2006}. With $|\alpha_1| \le 10^{-4}$, $|\alpha_2| \le 10^{-7}$ \cite{oost2018}, positive kinetic terms, no gradient instabilities, no vacuum Cherenkov radiation, and consistency with the primordial helium abundance, the surviving region is $c_{13} \in (-6.0, +1.3) \times 10^{-15}$ and
+\begin{equation}
+0 < c_{14} \le 2.5 \times 10^{-5},
+\end{equation}
+with two branches in the $(c_{14}, c_2)$ plane: (i) $0 < c_{14} \le 2 \times 10^{-7}$ with $c_{14} \lesssim c_2 \lesssim 0.095$, and (ii) $2 \times 10^{-6} \lesssim c_{14} \le 2.5 \times 10^{-5}$ with $0 \lesssim c_2 - c_{14} \lesssim 2 \times 10^{-7}$; between them the band is set by $|\alpha_2| \le 10^{-7}$ [Fig.~\ref{fig:fig9}(3)]. On branch (ii), $c_{\mathrm{S}} = 1.005\,c$ at $c_2 = 1.01 \times 10^{-5}$, $c_{14} = 10^{-5}$; on branch (i) the spin-0 and spin-1 modes can be far superluminal (e.g., $c_{\mathrm{S}} = 223\,c$, $c_{\mathrm{V}} = 2236\,c$ at $c_2 = 0.005$, $c_{14} = 10^{-7}$), which is permitted because these modes couple weakly to matter. Strong-field pulsar bounds $|\hat{\alpha}_1| \le 10^{-5}$ and $|\hat{\alpha}_2| \le 10^{-9}$ \cite{oost2018} depend on neutron-star sensitivities not computed here.
+
+In superfluid $^3$He-A, chiral fermions emerge near Weyl points together with emergent tetrad and gauge fields, and Lorentz invariance appears only as a low-energy symmetry \cite{volovik2003}. That route is conceptually close to a vacuum-river picture, but a derivation of the Einstein equations for spin-2 modes from a microscopic condensate has not been obtained. The Einstein--aether coupling is therefore used as the minimal effective description that carries spin-2 waves and is observationally viable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_9_spin2_kerr_extension.png}
+\caption{\textbf{Spin-2 gravitational waves and the rotating Kerr river.} (1) Meridional cross section of the Doran river speed $v(r,\theta)/c$ for $a_* = 0.67$ (left half) and $a_* = 0.99$ (right half), with outer and inner horizons and the ergosphere. (2) Horizons and ergosphere radii versus spin. (3) Einstein--aether surviving region in the $(c_{14}, c_2)$ plane at $c_{13} = 0$. (4) Spin-2 speed deviation versus $c_{13}$ with the GW170817 window, and spin-0 and spin-1 mode speeds.}
+\label{fig:fig9}
+\end{figure*}
+
+\section{Cavity Scattering: Schwarzschild Benchmark versus Exact Kerr Sasaki--Nakamura Barrier}
+\label{sec:cavity}
+
+\subsection{Schwarzschild Regge--Wheeler benchmark}
+
+Near-horizon structure at proper distance $\delta$ outside $r_{\mathrm{s}}$ [$r_0 = r_{\mathrm{s}} + \delta^2/(4r_{\mathrm{s}})$] produces gravitational-wave echoes trapped between the photon-sphere barrier ($r_{\mathrm{ph}} = 1.5\,r_{\mathrm{s}}$) and $r_0$ \cite{cardoso2016, abedi2017}. With $r_*(r) = r + r_{\mathrm{s}}\ln(r/r_{\mathrm{s}} - 1)$, the round-trip delay is $\Delta t_{\mathrm{echo}} = (2/c)[r_*(1.5\,r_{\mathrm{s}}) - r_*(r_0)] \approx (4r_{\mathrm{s}}/c)\ln(2r_{\mathrm{s}}/\delta)$: for $\delta = \ell_{\mathrm{Pl}}$, $35.86\,\text{ms}$ for $10\,M_{\odot}$, $226.8\,\text{ms}$ for GW150914 ($62\,M_{\odot}$), $1.762 \times 10^{4}\,\text{s}$ for Sgr~A*, and $2.851 \times 10^{7}\,\text{s}$ for M87*.
+
+The dimensionless $l = 2$ Regge--Wheeler equation $\mathrm{d}^2\psi/\mathrm{d}x_*^2 + [\tilde{\omega}^2 - \tilde{V}_{\mathrm{RW}}(x)]\psi = 0$ is solved by RK4 shooting from $x_* = -22$ to $+48$, with unitarity $|R_{\mathrm{BH}}|^2 + |T_{\mathrm{BH}}|^2 = 1$ verified to $6.36 \times 10^{-10}$. At the Schwarzschild $l = 2$, $n = 0$ quasinormal mode ($GM\omega/c^3 = 0.37367$), $|R_{\mathrm{BH}}| = 0.729545$ and $|T_{\mathrm{BH}}| = 0.683932$; at GW150914's $251\,\text{Hz}$ ringdown, $|R_{\mathrm{BH}}| = 0.166201$ and $|T_{\mathrm{BH}}| = 0.986092$. The Mark \emph{et al.} \cite{mark2017} cavity transfer function,
+\begin{equation}
+\begin{split}
+K(\omega) &= \frac{T_{\mathrm{BH}}(\omega) R_{\mathrm{H}}(\omega) e^{-i\omega\Delta t_{\mathrm{echo}}}}{1 - R_{\mathrm{BH}}(\omega) R_{\mathrm{H}}(\omega) e^{-i\omega\Delta t_{\mathrm{echo}}}}, \\
+H_{\mathrm{total}}(\omega) &= H_{\mathrm{ringdown}}(\omega)\,[1 + K(\omega)],
+\end{split}
+\end{equation}
+is applied to a GW150914-like ringdown pulse for two near-horizon reflectivities (Table~\ref{tab:reflectivity}, Fig.~\ref{fig:fig7}): a lossless dispersive superfluid core, $|R_{\mathrm{H}}| = [1 + (hf/E_{\mathrm{QG},2})^2]^{-1/2}$, and the Boltzmann quantum horizon $|R_{\mathrm{H}}| = \exp(-\hbar|\omega - 2\Omega_{\mathrm{H}}|/2k_{\mathrm{B}}T_{\mathrm{H}})$ \cite{oshita2020}. LVK O1--O3 echo searches report no statistically significant echoes and constrain effective first-echo ratios to $A_1/A_0 \lesssim 0.20$--$0.30$ on high-SNR events such as GW150914 \cite{westerweck2018, uchikata2019, abbott2021tests}.
+
+\begin{table*}[t]
+\centering
+\caption{Near-horizon reflectivity models with the Schwarzschild Regge--Wheeler barrier ($62\,M_{\odot}$, $\delta = \ell_{\mathrm{Pl}}$) and LVK O1--O3 limits.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.30\textwidth}p{0.11\textwidth}p{0.09\textwidth}p{0.44\textwidth}}
+\toprule
+ \raggedright Model & \raggedright $|R_{\mathrm{H}}(f_{\mathrm{QNM}})|$ & \raggedright $A_1/A_0$ & \raggedright Comparison with LVK O1--O3 and next-generation detectors \tabularnewline
+\midrule
+ \raggedright \textbf{Lossless dispersive superfluid core} & \raggedright $1.00000$ & \raggedright $0.7043$ & \raggedright Above typical 90\% CL upper limits of $\sim$0.20--0.30 \cite{westerweck2018, uchikata2019, abbott2021tests}. \tabularnewline
+ \raggedright \textbf{Boltzmann quantum horizon ($a_* = 0.67$)} \cite{oshita2020} & \raggedright $0.23889$ & \raggedright $0.1698$ & \raggedright Below those limits; within reach of O4/O5 and ET/CE ($A_1/A_0 \sim 0.01$--$0.02$). \tabularnewline
+ \raggedright \textbf{Boltzmann quantum horizon ($a_* = 0$)} \cite{oshita2020} & \raggedright $0.00913$ & \raggedright $0.00320$ & \raggedright Strongly damped; requires third-generation detector stacking. \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:reflectivity}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_7_reflectivity_and_echo_waveform.png}
+\caption{\textbf{Exact Regge--Wheeler scattering, reflectivity $R(\omega)$, and echo templates.} (1) Numerical RK4 Regge--Wheeler $l = 2$ barrier $|R_{\mathrm{BH}}|$, $|T_{\mathrm{BH}}|$ with lossless dispersive and Boltzmann horizon reflectivities. (2) Resonant cavity echo comb $|K(f)|$ with $\Delta f = 4.41\,\text{Hz}$ spacing. (3) Time-domain GW150914-like ringdown plus first three echoes. (4) First-echo ratio $A_1/A_0$ compared with LVK O1--O3 limits and Einstein Telescope / Cosmic Explorer reach.}
+\label{fig:fig7}
+\end{figure*}
+
+\subsection{Exact Kerr Sasaki--Nakamura scattering}
+
+In geometric units ($G = c = M = 1$), with $r_{\pm} = 1 \pm \sqrt{1 - a^2}$, $\Omega_{\mathrm{H}} = a/(2r_+)$, $\Delta = r^2 - 2r + a^2$, and $dr_*/dr = (r^2 + a^2)/\Delta$, the Sasaki--Nakamura transformation \cite{sasaki1982, sasaki2003} maps the long-range Teukolsky radial equation for $s = -2$ onto the short-range master equation
+\begin{equation}
+\frac{d^2 X}{dr_*^2} - F(r)\frac{dX}{dr_*} - U(r) X = 0, \quad F(r) = \frac{\eta'}{\eta}\frac{\Delta}{r^2 + a^2}.
+\end{equation}
+The spin-weighted spheroidal eigenvalue ${}_{-2}\lambda_{22}(a\omega)$ = ${}_{-2}A_{22}(a\omega) + a^2\omega^2 - 2am\omega$ is computed by spectral diagonalization of the angular Teukolsky operator in a 30-mode spin-weighted spherical-harmonic basis \cite{press1973, berti2006eig}, and reduces to ${}_{-2}\lambda_{22}(0) = 4$. Integration starts from the purely ingoing horizon condition $X \sim e^{-ik_{\mathrm{H}} r_*}$, $k_{\mathrm{H}} = \omega - m\Omega_{\mathrm{H}}$, with RK4 in $u = r - r_+$, and the amplitudes are extracted by $\mathcal{O}(r^{-2})$ asymptotic matching:
+\begin{equation}
+\begin{split}
+|R_{\mathrm{BH}}^{\mathrm{Kerr}}|^2 &= \frac{|C|^2}{|c_0|^2}\left|\frac{A_{\mathrm{out}}^{\mathrm{SN}}}{A_{\mathrm{in}}^{\mathrm{SN}}}\right|^2, \quad
+T_{\mathrm{flux}} = \frac{k_{\mathrm{H}}}{\omega}\,|A_{\mathrm{in}}^{\mathrm{SN}}|^{-2}, \\
+|R_{\mathrm{BH}}^{\mathrm{Kerr}}|^2 &+ T_{\mathrm{flux}} = 1,
+\end{split}
+\end{equation}
+where $|C|^2$ is the Teukolsky--Starobinsky constant and $c_0 = -12i\omega + \lambda(\lambda + 2) - 12a\omega(a\omega - m)$. For $0 < \omega < m\Omega_{\mathrm{H}}$, $k_{\mathrm{H}} < 0$ makes $T_{\mathrm{flux}} < 0$ and $|R_{\mathrm{BH}}^{\mathrm{Kerr}}|^2 > 1$.
+
+\begin{table*}[t]
+\centering
+\caption{Exact Kerr Sasaki--Nakamura $(l=2,m=2,s=-2)$ scattering benchmarks.}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Benchmark & $a_*$ & $M\omega$ & ${}_{-2}\lambda_{22}$ & $k_{\mathrm{H}}$ & $|R_{\mathrm{BH}}|$ & $|R_{\mathrm{BH}}|^2$ & $T_{\mathrm{flux}}$ & $|R^2 + T - 1|$ \tabularnewline
+\midrule
+Schwarzschild QNM & 0.00 & 0.37365 & 4.000000 & $+0.37365$ & 0.729106 & 0.531595 & $+0.468405$ & $2.36 \times 10^{-9}$ \tabularnewline
+GW150914 QNM & 0.67 & 0.52270 & 1.695250 & $+0.13816$ & 0.704750 & 0.496672 & $+0.503328$ & $1.82 \times 10^{-8}$ \tabularnewline
+Kerr 0.90 superradiant & 0.90 & 0.55000 & 0.757928 & $-0.07679$ & 1.027662 & 1.056090 & $-0.056090$ & $5.66 \times 10^{-9}$ \tabularnewline
+Kerr 0.99 superradiant peak & 0.99 & 0.83631 & $-1.369598$ & $-0.03130$ & 1.246742 & 1.554366 & $-0.554367$ & $4.11 \times 10^{-7}$ \tabularnewline
+Kerr 0.99 above $m\Omega_{\mathrm{H}}$ & 0.99 & 1.00000 & $-2.393353$ & $+0.13239$ & 0.001584 & 0.000003 & $+0.999999$ & $1.82 \times 10^{-6}$ \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:snbench}
+\end{table*}
+
+Table~\ref{tab:snbench} summarizes the verification. At $a_* = 0$, $U(r) + \omega^2$ reproduces the Regge--Wheeler potential to $8 \times 10^{-17}$, and $|R_{\mathrm{BH}}| = 0.729106$ matches the finite-domain value $0.729545$ to $6 \times 10^{-4}$. Superradiance peaks at $|R_{\mathrm{BH}}|^2 = 1.5544$ ($+55.44\%$) at $a_* = 0.99$, $M\omega = 0.8363$, and reaches $+101.8\%$ at $a_* = 0.999$, $M\omega = 0.942$, approaching the extremal Teukolsky--Press limit of $+138\%$ \cite{teukolsky1974}.
+
+\begin{table*}[t]
+\centering
+\caption{Schwarzschild Regge--Wheeler (RW) versus exact Kerr Sasaki--Nakamura barrier at the dominant $(2,2,0)$ QNM of the 12 GWTC-1/2.1/3 remnants. $A_1/A_0$ values are for the Boltzmann quantum horizon.}
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+Event & $a_*$ & $M\omega_{\mathrm{QNM}}$ & $|R|_{\mathrm{RW}}$ & $|R|_{\mathrm{Kerr}}$ & $|T|_{\mathrm{Kerr}}$ & $(A_1/A_0)_{\mathrm{RW}}$ & $(A_1/A_0)_{\mathrm{Kerr}}$ & RW/Kerr & $|R_{\mathrm{Kerr}} R_{\mathrm{H}}|$ \tabularnewline
+\midrule
+GW200129\_065458 & 0.73 & 0.5483 & 0.0577 & 0.7148 & 0.6994 & 0.1688 & 0.0475 & $3.56\times$ & 0.1211 \tabularnewline
+GW190521\_074359 & 0.71 & 0.5393 & 0.0665 & 0.7107 & 0.7035 & 0.1573 & 0.0445 & $3.53\times$ & 0.1101 \tabularnewline
+GW150914 & 0.68 & 0.5267 & 0.0813 & 0.7061 & 0.7081 & 0.1409 & 0.0402 & $3.50\times$ & 0.0960 \tabularnewline
+GW200224\_222234 & 0.73 & 0.5483 & 0.0577 & 0.7148 & 0.6994 & 0.1689 & 0.0480 & $3.52\times$ & 0.1211 \tabularnewline
+GW190412 & 0.66 & 0.5188 & 0.0921 & 0.7038 & 0.7103 & 0.1295 & 0.0371 & $3.50\times$ & 0.0880 \tabularnewline
+GW200311\_115853 & 0.69 & 0.5307 & 0.0762 & 0.7075 & 0.7068 & 0.1472 & 0.0418 & $3.52\times$ & 0.1004 \tabularnewline
+GW191109\_010717 & 0.61 & 0.5008 & 0.1228 & 0.7006 & 0.7136 & 0.1042 & 0.0321 & $3.25\times$ & 0.0716 \tabularnewline
+GW170814 & 0.72 & 0.5437 & 0.0620 & 0.7126 & 0.7015 & 0.1644 & 0.0460 & $3.57\times$ & 0.1154 \tabularnewline
+GW190828\_063405 & 0.74 & 0.5531 & 0.0535 & 0.7171 & 0.6969 & 0.1770 & 0.0504 & $3.51\times$ & 0.1273 \tabularnewline
+GW190519\_153544 & 0.79 & 0.5795 & 0.0353 & 0.7332 & 0.6800 & 0.1955 & 0.0597 & $3.28\times$ & 0.1661 \tabularnewline
+GW190408\_181802 & 0.67 & 0.5227 & 0.0866 & 0.7049 & 0.7093 & 0.1365 & 0.0394 & $3.46\times$ & 0.0919 \tabularnewline
+GW190521 & 0.62 & 0.5042 & 0.1163 & 0.7010 & 0.7132 & 0.1095 & 0.0332 & $3.30\times$ & 0.0745 \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:kerrbarrier}
+\end{table*}
+
+In the earlier echo analyses the external barrier was approximated by the nonspinning Regge--Wheeler potential evaluated at the spinning remnant's Kerr QNM frequency, $M\omega_{\mathrm{QNM}} \in [0.501, 0.580]$. Table~\ref{tab:kerrbarrier} shows the effect of the exact spin-dependent barrier. Because the corotating Kerr $(l=2,m=2)$ light-ring barrier shifts upward in frequency with spin, $|R_{\mathrm{BH}}(\omega_{\mathrm{QNM}})|$ rises by $6\times$--$21\times$, from $0.035$--$0.123$ to $0.701$--$0.733$. More importantly, the exact Kerr energy transmission $T_{\mathrm{flux}}(\omega) \propto (\omega - m\Omega_{\mathrm{H}})$ vanishes at the superradiant threshold $\omega = m\Omega_{\mathrm{H}}$, precisely where the Boltzmann reflectivity $|R_{\mathrm{H}}(\omega)| = \exp(-|\omega - m\Omega_{\mathrm{H}}|/2T_{\mathrm{H}})$ peaks at unity. The exact Kerr barrier therefore acts as a high-pass filter that blocks the low-frequency Boltzmann wing and lowers the predicted coherent first-echo ratio $A_1/A_0$ by $3.3\times$--$3.6\times$, from $0.104$--$0.196$ to $0.032$--$0.060$, across all 12 remnants [Fig.~\ref{fig:fig11}(A,B)].
+
+\section{Observational Tests on Public LIGO GWOSC Data}
+\label{sec:obs}
+
+\subsection{Single-event GW150914 analysis}
+\label{sec:gw150914}
+
+The echo templates are first confronted with official public LIGO O1 strain for GW150914 (GPS time $1126259462.4$) from GWOSC (DOI: 10.7935/K5MW2F23) at 4096 Hz \cite{gwosc2015gw150914, abbott2021open}. The 32 s on-source files and the 4096 s archival files were verified by SHA-256 checksum; all $16{,}777{,}216$ samples per detector in the 4096 s release are finite, and the 32 s arrays match the corresponding slice of the 4096 s files bit for bit.
+
+One-sided PSDs are estimated from 512 s of off-source data flanking the merger, using 4 s Hann-windowed segments with 50\% overlap and median averaging, following FINDCHIRP \cite{allen2012}. For a template normalized to unit peak amplitude, the complex matched-filter output of detector $d$ over $[35, 512]$ Hz is $z_d(t) = 4\int [\tilde{s}_d(f)\tilde{h}^*(f)/S_{n,d}(f)] e^{+2\pi i f t} df$. H1 and L1 are combined coherently with the measured delay $\Delta t_{\mathrm{HL}}$ and relative sign $p_{\mathrm{HL}} = -1$, $z_{\mathrm{coh}}(t) = z_{\mathrm{H1}}(t) - z_{\mathrm{L1}}(t - \Delta t_{\mathrm{HL}})$, and $\rho_{\mathrm{coh}}(t) = |z_{\mathrm{coh}}(t)|/\sigma_{\mathrm{coh}}$ maximizes over the unknown echo phase.
+
+For the GW150914 remnant ($M_{\mathrm{f}} = 62\,M_{\odot}$, $a_* = 0.67$, $f_{\mathrm{QNM}} = 251.0\,\text{Hz}$, $\tau_{\mathrm{QNM}} = 4.0\,\text{ms}$ \cite{abbott2016obs, abbott2016tests}), the first-echo waveform is $H_{\mathrm{echo},1}(f) = H_{\mathrm{ring}}(f)\,T_{\mathrm{BH}}(f) R_{\mathrm{H}}(f)$, with the Regge--Wheeler $T_{\mathrm{BH}}$ of Sec.~\ref{sec:cavity}. The predicted delays are $\Delta t_{\mathrm{echo}} = 186.16\,\text{ms}$ at the LHAASO-scale length and $226.78\,\text{ms}$ at $\delta = \ell_{\mathrm{Pl}}$.
+
+\emph{Sanity checks.} The whitened 35--350 Hz strain recovers the inspiral--merger--ringdown signal in both detectors: the Hilbert envelope peaks at $8.29\sigma$ in H1 and $7.04\sigma$ in L1. Cross-correlating H1 with inverted L1 gives $\Delta t_{\mathrm{HL}} = +7.284\,\text{ms}$ (normalized correlation $0.7078$), consistent with the published L1-before-H1 delay and phase flip \cite{abbott2016obs}. At $t_{\mathrm{ring}} = t_{\mathrm{merger,H1}} + 3.0\,\text{ms}$ the coherent ringdown SNR is $\rho_0 = 7.259$, with peak ringdown strain $A_0 = 7.987 \times 10^{-22}$.
+
+\emph{Echo scan.} The same pipeline was run on 500 independent non-overlapping off-source segments from the 4096 s files, excluding $\pm 60$ s around GW150914. The off-source single-point SNR distribution matches Rayleigh(1) (empirical median $1.206$ versus $1.177$; 95th percentile $2.534$ versus $2.448$). Empirical $p$-values use $p = (1 + N_{\ge})/(N_{\mathrm{trials}} + 1)$. No significant echo is found (Table~\ref{tab:gw150914}).
+
+\begin{table*}[t]
+\centering
+\caption{GW150914 coherent echo scan and power-constrained 90\% CL upper limits.}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Template & Delay / window & On-source $\rho_{\mathrm{echo}}$ & Exceedances & Empirical $p$ & 90\% CL UL on $A_1/A_0$ \tabularnewline
+\midrule
+Boltzmann ($a_* = 0.67$) & $186.16\,\text{ms}$ (LHAASO scale) & 1.428 & 188/500 & 0.3772 & $< 0.179$ \tabularnewline
+Boltzmann ($a_* = 0.67$) & $226.78\,\text{ms}$ ($\ell_{\mathrm{Pl}}$) & 0.463 & 457/500 & 0.9142 & $< 0.161$ \tabularnewline
+Boltzmann ($a_* = 0.67$) & window max $[150,300]\,\text{ms}$ ($201.35\,\text{ms}$) & 2.326 & 389/500 & $0.7784^{\ast}$ & $< 0.227$ \tabularnewline
+Lossless dispersive core & $186.16\,\text{ms}$ (LHAASO scale) & 1.007 & 323/500 & 0.6467 & $< 0.255$ \tabularnewline
+Lossless dispersive core & $226.78\,\text{ms}$ ($\ell_{\mathrm{Pl}}$) & 0.838 & 363/500 & 0.7265 & $< 0.255$ \tabularnewline
+Lossless dispersive core & window max $[150,300]\,\text{ms}$ ($261.89\,\text{ms}$) & 2.088 & 494/500 & $0.9880^{\ast}$ & $< 0.400$ \tabularnewline
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize $^{\ast}$Trials-corrected across the $[150, 300]$ ms window.\end{flushleft}
+\label{tab:gw150914}
+\end{table*}
+
+\emph{Upper limits.} Synthetic first echoes with random phase were injected into 200 independent off-source segments at each of 16 amplitudes $A_1/A_0 \in [0, 1]$. Power-constrained limits \cite{cowan2011} floor the threshold at the background median, $\rho_{\mathrm{PCL}} = \max(\rho_{\mathrm{on}}, \rho_{\mathrm{median,BG}})$. The lossless core prediction $A_1/A_0 = 0.7043$ is excluded at $>99\%$ CL (recovery efficiency $100.0\%$ fixed, $99.5\%$ blind), whereas the Boltzmann prediction $0.1698$ survives the blind search ($< 0.227$) and sits at the sensitivity boundary at the Planck delay ($< 0.161$) (Fig.~\ref{fig:fig8}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_8_gw150914_echo_search.png}
+\caption{\textbf{GW150914 echo search on official GWOSC strain.} (A) Whitened 35--350 Hz H1 and time-shifted, phase-inverted $-$L1 strain with the predicted echo windows. (B) Coherent H1+L1 echo SNR across $[150, 300]$ ms for both templates versus 95\% off-source thresholds. (C) Real off-source SNR distributions ($N = 500$) compared with Rayleigh(1). (D) Real-noise injection calibration (200 trials per amplitude) and power-constrained 90\% CL upper limits on $A_1/A_0$.}
+\label{fig:fig8}
+\end{figure*}
+
+\subsection{Twelve-event GWTC-1/2.1/3 coherent echo stack}
+\label{sec:gwtc3}
+
+From the 83 confirmed binary-black-hole mergers (secondary source mass $m_2 \ge 5\,M_{\odot}$) in the GWOSC GWTC-1-confident, GWTC-2.1-confident, and GWTC-3-confident catalogs \cite{gwtc1, gwtc21, gwtc3, abbott2023open}, events were ranked by catalog network SNR and required to have simultaneous public 4096 Hz H1 and L1 strain. Applying $35 \le f_{\mathrm{QNM}} \le 512\,\text{Hz}$ to the top 14 candidates excludes two low-mass systems: GW191204\_171526 ($M_{\mathrm{f}}^{\mathrm{det}} = 21.7\,M_{\odot}$, $f_{\mathrm{QNM}} = 817.5\,\text{Hz}$) and GW170608 ($19.0\,M_{\odot}$, $900.4\,\text{Hz}$). The remaining $N = 12$ events are listed in Table~\ref{tab:events}. For each remnant, $M_{\mathrm{f},i}^{\mathrm{det}} = (1 + z_i)M_{\mathrm{f},i}^{\mathrm{src}}$ and $a_{*,i}$ determine $f_{\mathrm{QNM},i}$ and $\tau_{\mathrm{QNM},i}$ through the Berti--Cardoso--Will fits \cite{berti2006}, and the Planck- and LHAASO-scale delays are computed from the tortoise coordinate. Templates use the Regge--Wheeler transmission (unitarity $\max|\,|R|^2 + |T|^2 - 1| = 1.83 \times 10^{-5}$) with the Kerr-corrected Boltzmann and lossless core reflectivities.
+
+\begin{table*}[t]
+\centering
+\caption{The 12 binary-black-hole mergers in the coherent stack. $(A_1/A_0)_{\mathrm{B}}$ is the Boltzmann prediction with the Schwarzschild-barrier templates; $\rho_0$ is the coherent ringdown SNR; $w_{\mathrm{B}}$ is the optimal Boltzmann weight; $p_{\mathrm{B,bl}}$ is the per-event blind $p$-value.}
+\small
+\begin{tabular}{llccccccccc}
+\toprule
+Event & Catalog & SNR$_{\mathrm{cat}}$ & $M_{\mathrm{f}}^{\mathrm{det}}$ ($M_{\odot}$) & $a_*$ & $f_{\mathrm{QNM}}$ (Hz) & $\Delta t_{\mathrm{Pl}}$ (ms) & $(A_1/A_0)_{\mathrm{B}}$ & $\rho_0$ & $w_{\mathrm{B}}$ & $p_{\mathrm{B,bl}}$ \tabularnewline
+\midrule
+GW200129\_065458 & GWTC-3 & 26.8 & 71.0 & 0.73 & 249.4 & 260.2 & 0.1688 & 10.45 & 3.45 & 0.142 \tabularnewline
+GW190521\_074359 & GWTC-2.1 & 25.9 & 87.8 & 0.71 & 198.4 & 322.5 & 0.1573 & 8.89 & 2.12 & 0.920 \tabularnewline
+GW150914 & GWTC-1 & 25.2 & 68.8 & 0.68 & 247.4 & 251.9 & 0.1409 & 7.21 & 1.20 & 0.752 \tabularnewline
+GW200224\_222234 & GWTC-3 & 20.0 & 90.7 & 0.73 & 195.4 & 333.1 & 0.1689 & 8.94 & 2.40 & 0.138 \tabularnewline
+GW190412 & GWTC-2.1 & 19.8 & 40.9 & 0.66 & 409.5 & 149.1 & 0.1295 & 0.44 & 0.00 & 0.745 \tabularnewline
+GW200311\_115853 & GWTC-3 & 17.8 & 72.6 & 0.69 & 236.3 & 265.9 & 0.1472 & 6.58 & 1.02 & 0.788 \tabularnewline
+GW191109\_010717 & GWTC-3 & 17.3 & 133.8 & 0.61 & 121.0 & 493.3 & 0.1042 & 2.90 & 0.08 & 0.856 \tabularnewline
+GW170814 & GWTC-1 & 17.2 & 59.6 & 0.72 & 294.9 & 217.9 & 0.1644 & 3.29 & 0.35 & 0.082 \tabularnewline
+GW190828\_063405 & GWTC-2.1 & 16.5 & 74.9 & 0.74 & 238.5 & 274.7 & 0.1770 & 4.65 & 0.70 & 0.687 \tabularnewline
+GW190519\_153544 & GWTC-2.1 & 15.9 & 145.0 & 0.79 & 129.1 & 535.2 & 0.1955 & 3.36 & 0.43 & 0.605 \tabularnewline
+GW190408\_181802 & GWTC-2.1 & 14.6 & 53.4 & 0.67 & 316.2 & 195.0 & 0.1365 & 1.30 & 0.04 & 0.156 \tabularnewline
+GW190521 & GWTC-2.1 & 14.3 & 229.9 & 0.62 & 70.9 & 853.0 & 0.1095 & 5.44 & 0.22 & 0.551 \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:events}
+\end{table*}
+
+H1--L1 lags and relative signs are measured from whitened merger cross-correlations, and ringdown SNRs are evaluated at $t_{\mathrm{ring}} = t_{\mathrm{m,H1}} + 3.0\,\text{ms}$. No individual event shows a significant echo (minimum blind $p = 0.082$ for GW170814). Each event's SNR series is mapped onto $x = \Delta t/\Delta t_{\mathrm{Pl},i} \in [0.70, 1.30]$ ($\Delta x = 0.002$), and three statistics are evaluated: the optimal model-weighted quadrature stack $S_{\mathrm{opt}}(x) = \sum_i w_i \rho_i^2(x\Delta t_{\mathrm{Pl},i})$ with $w_i \propto \eta_i^2$ and $\sum_i w_i = 12$; the unweighted stack $S_{\mathrm{unw}}(x) = \sum_i \rho_i^2$; and Fisher and Stouffer combinations of per-event $p$-values. Backgrounds use $N_{\mathrm{bg}} = 500$ independent multi-event off-source trials (Table~\ref{tab:stack}). All statistics are consistent with noise: Boltzmann optimal-weighted $p = 0.715$ (Planck), $0.649$ (LHAASO), and $0.473$ (blind).
+
+\begin{table*}[t]
+\centering
+\caption{Stacked statistics for $N = 12$ events and $N_{\mathrm{bg}} = 500$ off-source trials.}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Stacking statistic & Planck $S_{\mathrm{obs}}$ & BG median & $p_{\mathrm{Planck}}$ & LHAASO $S_{\mathrm{obs}}$ & $p_{\mathrm{LHAASO}}$ & Blind max $S$ & $x_{\max}$ & $p_{\mathrm{blind}}$ \tabularnewline
+\midrule
+Boltzmann (optimal-weighted) & 17.64 & 22.83 & 0.715 & 19.33 & 0.649 & 47.67 & 0.888 & 0.473 \tabularnewline
+Boltzmann (unweighted) & 16.24 & 23.56 & 0.850 & 30.40 & 0.166 & 37.59 & 1.194 & 0.653 \tabularnewline
+Lossless core (optimal-weighted) & 12.77 & 22.81 & 0.908 & 17.99 & 0.673 & 50.14 & 0.894 & 0.581 \tabularnewline
+Lossless core (unweighted) & 13.34 & 23.37 & 0.956 & 21.68 & 0.593 & 39.82 & 0.892 & 0.739 \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:stack}
+\end{table*}
+
+Fisher and Stouffer combinations confirm the null result (Boltzmann Planck: Fisher $p = 0.884$, Stouffer $Z = -1.14$; Boltzmann blind: Fisher $p = 0.600$, Stouffer $Z = -0.27$; lossless core Planck: Fisher $p = 0.966$, Stouffer $Z = -1.57$).
+
+Scaled first-echo templates were injected simultaneously into all 12 events' real off-source data (200 realizations per amplitude scale, random per-event phases). The limits are expressed through the global amplitude scale $\alpha = (A_1/A_0)/(A_1/A_0)_{\mathrm{model}}$ with the power-constrained prescription \cite{cowan2011} (Table~\ref{tab:stackul}, Fig.~\ref{fig:fig10}).
+
+\begin{table*}[t]
+\centering
+\caption{Power-constrained 90\% CL upper limits on $\alpha$ with the Schwarzschild-barrier templates.}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model and dataset & $\alpha_{90}$ (Planck) & $\alpha_{90}$ (LHAASO) & $\alpha_{90}$ (blind) & Efficiency at $\alpha = 1$ \tabularnewline
+\midrule
+Boltzmann (12-event optimal) & $< 0.475$ & $< 0.425$ & $< 0.670$ & 99.0\% \tabularnewline
+Boltzmann (12-event unweighted) & $< 0.500$ & $< 0.729$ & $< 0.719$ & 97.5\% \tabularnewline
+Boltzmann (GW150914 only) & $< 1.550$ & $< 1.333$ & $< 1.688$ & 41.5\% \tabularnewline
+Lossless core (12-event optimal) & $< 0.165$ & $< 0.156$ & $< 0.246$ & 100.0\% \tabularnewline
+Lossless core (GW150914 only) & $< 0.396$ & $< 0.358$ & $< 0.525$ & 100.0\% \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:stackul}
+\end{table*}
+
+With these Schwarzschild-barrier templates, the stack excludes the unattenuated coherent Boltzmann template $\alpha_{\mathrm{Boltz}} = 1$ at $>99\%$ CL and the lossless core at $>99.5\%$ CL. The result is robust to weighting and to removing GW200129\_065458, which scales $\alpha_{\mathrm{Boltz},90}$ to $\approx 0.56$ (Planck) and $0.79$ (blind). Section~\ref{sec:bayes} shows that this exclusion does not survive the replacement of the Schwarzschild barrier by the exact Kerr barrier.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_10_gwtc3_echo_stack.png}
+\caption{\textbf{Twelve-event GWTC-1/2.1/3 coherent echo stack.} (A) Per-event ringdown SNR $\rho_0$, optimal weight $w_i$, and Boltzmann ratio $(A_1/A_0)_{\mathrm{B}}$. (B) Optimal-weighted Boltzmann stack $S_{\mathrm{opt}}(x)$ versus real-noise bands. (C) Off-source background distributions ($N_{\mathrm{bg}} = 500$). (D) Real-noise injection recovery for GW150914 alone and for the 12-event stack.}
+\label{fig:fig10}
+\end{figure*}
+
+\subsection{Twelve-event Bayesian evidence and posteriors with the exact Kerr barrier}
+\label{sec:bayes}
+
+Using the coherent SNR series $\rho_{\mathrm{obs},i}(\Delta t)$ of all 12 mergers, the phase-marginalized Gaussian matched-filter likelihood ratio for an echo of optimal SNR $\rho_{\mathrm{opt},i}$ and unknown phase \cite{westerweck2018, nielsen2019, uchikata2019} is
+\begin{equation}
+\begin{split}
+\mathcal{L}_i &= \exp\!\left(-\tfrac{1}{2}\rho_{\mathrm{opt},i}^2\right) I_0\!\left(\rho_{\mathrm{opt},i}\,\rho_{\mathrm{obs},i}(\Delta t_i)\right), \\
+\mathcal{B}_{\mathrm{echo/GR}} &= \int d\theta\, \pi(\theta) \prod_{i=1}^{12} \mathcal{L}_i,
+\end{split}
+\end{equation}
+where $I_0$ is the modified Bessel function. Three parameterizations are tested at the Planck delay ($x = 1$), the LHAASO-scale delay, and marginalized over uniform $x \in [0.70, 1.30]$: the exact Kerr--Boltzmann amplitude scale $\alpha_{\mathrm{Boltz}}$; a universal frequency-independent reflectivity $|R_{\mathrm{H}}| \in [0, 1]$ with the exact Kerr barrier; and an effective temperature ratio $T_{\mathrm{eff}}/T_{\mathrm{H}} \in [0.01, 3.0]$ with $|R_{\mathrm{H}}(\omega)| = \exp(-|\omega - m\Omega_{\mathrm{H}}|/2T_{\mathrm{eff}})$. The null evidence distribution is calibrated with $N_{\mathrm{bg}} = 250$ independent 12-event off-source realizations (Table~\ref{tab:bayes}).
+
+\begin{table*}[t]
+\centering
+\caption{Twelve-event log Bayes factors and 90\% credible upper bounds with the exact Kerr barrier.}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model and prior & $\ln\mathcal{B}$ (Planck) & $\ln\mathcal{B}$ (LHAASO) & $\ln\mathcal{B}$ (blind) & $p_{\mathrm{emp}}$ (Pl) & 90\% credible upper bound \tabularnewline
+\midrule
+Kerr--Boltzmann ($\alpha_{\mathrm{Boltz}} = 1$, point) & $+0.327$ & $+0.037$ & $+0.011$ & 0.155 & --- \tabularnewline
+Kerr--Boltzmann ($\alpha_{\mathrm{Boltz}} \in [0, 2]$) & $+0.244$ & $-0.119$ & $-0.058$ & 0.151 & $\alpha_{90} < 2.33$ (Pl) / $2.25$ (Bl) \tabularnewline
+Kerr--Boltzmann ($\alpha_{\mathrm{Boltz}} \in [0, 5]$) & $-0.454$ & $-0.963$ & $-0.797$ & --- & $\alpha_{90} < 2.33$ (Pl) / $1.86$ (LH) \tabularnewline
+Universal $|R_{\mathrm{H}}| \in [0, 1]$ & $-1.722$ & $-1.587$ & $-1.213$ & 0.518 & $|R_{\mathrm{H}}|_{90} < 0.203$ (Pl) / $0.298$ (Bl) \tabularnewline
+Effective $T_{\mathrm{eff}}/T_{\mathrm{H}} \in [0.01, 3]$ & $-1.001$ & $-0.938$ & $-0.705$ & --- & $T_{\mathrm{eff}}/T_{\mathrm{H}} < 1.08$ (Pl) / $1.47$ (Bl) \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:bayes}
+\end{table*}
+
+All observed log Bayes factors lie within the empirical 5th--95th percentile range of the 250 off-source trials ($p_{\mathrm{emp}} = 0.151$--$0.518$). Because the Kerr high-pass filtering lowers the 12-event network SNR of the unattenuated Boltzmann template to $(\sum_i \eta_i^2)^{1/2} = 1.71$, O1--O3 data do not exclude $\alpha_{\mathrm{Boltz}} = 1$: the 90\% credible upper bounds are $\alpha_{\mathrm{Boltz},90} < 2.33$ (Planck), $< 1.86$ (LHAASO), and $< 2.25$ (blind), compared with $< 4.24$ for GW150914 alone. Frequency-independent reflectivity is disfavored ($\ln\mathcal{B} = -1.72$ Planck, $-1.59$ LHAASO, $-1.21$ blind; $\mathcal{B}_{\mathrm{GR/echo}} = 3.4$--$5.6$), with $|R_{\mathrm{H}}|_{90} < 0.203$ (Planck), $< 0.219$ (LHAASO), and $< 0.298$ (blind), tighter than GW150914 alone ($|R_{\mathrm{H}}|_{90} < 0.353$). The effective temperature is bounded by $T_{\mathrm{eff}}/T_{\mathrm{H}} < 1.08$ (Planck), $< 1.14$ (LHAASO), and $< 1.47$ (blind), ruling out super-Hawking reflection $T_{\mathrm{eff}} > 1.5\,T_{\mathrm{H}}$ while leaving $T_{\mathrm{eff}} = T_{\mathrm{H}}$ viable (Fig.~\ref{fig:fig11}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/figure_11_kerr_teukolsky_bayesian.png}
+\caption{\textbf{Exact Kerr Sasaki--Nakamura barrier and 12-event Bayesian analysis.} (A) $|R_{\mathrm{BH}}^{\mathrm{Kerr}}|^2$ versus the Schwarzschild Regge--Wheeler result, showing the upward shift of the barrier with spin and superradiant amplification. (B) Boltzmann $A_1/A_0$ for the 12 remnants with the Regge--Wheeler and exact Kerr barriers, and cavity gain $|R_{\mathrm{BH}}^{\mathrm{Kerr}} R_{\mathrm{H}}|$. (C) Posterior on universal $|R_{\mathrm{H}}|$; inset: Kerr--Boltzmann $\alpha_{\mathrm{Boltz}}$ posterior. (D) Log-likelihood surface $\ln\mathcal{L}(|R_{\mathrm{H}}|, x)$ with 68\% and 90\% credible contours; inset: $T_{\mathrm{eff}}/T_{\mathrm{H}}$ posterior.}
+\label{fig:fig11}
+\end{figure*}
+
+\section{Falsified versus Surviving Branches and Reproducibility}
+\label{sec:branches}
+
+Table~\ref{tab:branches} collects the status of every branch tested in this work. The decisive dependence is on the external barrier: the Schwarzschild-barrier stack excludes the unattenuated Boltzmann template, but the exact Kerr barrier lowers that template's amplitude by $3.3\times$--$3.6\times$, and the exclusion no longer holds.
+
+\begin{table*}[t]
+\centering
+\caption{Status of tested branches.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.27\textwidth}p{0.35\textwidth}p{0.32\textwidth}}
+\toprule
+Branch & Constraint & Status \tabularnewline
+\midrule
+Uniform proton-scale condensate & LHAASO GRB~221009A, $E_{\mathrm{QG},2} > 7.325 \times 10^{11}\,\text{GeV}$ & Falsified by $4.91 \times 10^{12}\times$; requires $m_* c^2 > 3.663 \times 10^{11}\,\text{GeV}$ or gradient-suppressed dispersion \tabularnewline
+Lossless dispersive core & GW150914: $A_1/A_0 < 0.255$ fixed, $< 0.400$ blind; 12-event stack: $\alpha_{90} < 0.165$ (Planck) & Excluded ($>99.5\%$ CL in the stack) \tabularnewline
+Boltzmann horizon, Schwarzschild barrier & 12-event stack: $\alpha_{\mathrm{Boltz},90} < 0.475$ (Planck), $< 0.670$ (blind) & Excluded at $>99\%$ CL for these templates \tabularnewline
+Exact Kerr--Boltzmann horizon ($T_{\mathrm{eff}} = T_{\mathrm{H}}$) & 12-event Bayesian: $\alpha_{\mathrm{Boltz},90} < 2.33$ (Planck), $< 1.86$ (LHAASO), $< 2.25$ (blind) & Survives; needs O4/O5 or ET/CE \tabularnewline
+Super-Hawking reflection $T_{\mathrm{eff}} > 1.5\,T_{\mathrm{H}}$ & $T_{\mathrm{eff}}/T_{\mathrm{H}} < 1.08$ (Planck), $< 1.14$ (LHAASO), $< 1.47$ (blind) & Excluded \tabularnewline
+Universal frequency-independent $|R_{\mathrm{H}}|$ & $|R_{\mathrm{H}}|_{90} < 0.203$ (Planck), $< 0.219$ (LHAASO), $< 0.298$ (blind) & Strongly constrained; $\ln\mathcal{B} = -1.72$ (Planck) \tabularnewline
+Einstein--aether spin-2 coupling & $-5.995 \times 10^{-15} < c_{13} < +1.332 \times 10^{-15}$; $0 < c_{14} \le 2.5 \times 10^{-5}$ & Surviving window; microscopic origin open \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:branches}
+\end{table*}
+
+Every numerical result is produced by independent Python~3 and MATLAB/GNU Octave~9.4.0 implementations (Table~\ref{tab:parity}).
+
+\begin{table}[t]
+\centering
+\caption{Cross-language parity of the five numerical suites.}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Suite & Quantities & Max.\ rel.\ diff. \tabularnewline
+\midrule
+River, dispersion, RW echoes (v7) & 17 & machine precision \tabularnewline
+Spin-2 and Kerr river & 95 & $0$ \tabularnewline
+GW150914 echo search & 14 & $< 10^{-12}$ \tabularnewline
+GWTC-3 12-event stack & 96 & $9.764 \times 10^{-12}$ \tabularnewline
+Kerr SN and Bayesian & 72 & $6.234 \times 10^{-12}$ \tabularnewline
+\bottomrule
+\end{tabular}
+\label{tab:parity}
+\end{table}
+
+\section{Conclusions and Open Problems}
+\label{sec:concl}
+
+The superfluid acoustic-metric river reproduces Schwarzschild GR by coordinate identity, is bounded in its dispersion sector by LHAASO, and admits an effective Einstein--aether coupling that carries spin-2 waves within the GW170817 and preferred-frame window. On public LIGO data, no echo excess is found in GW150914 or in the 12-event stack. The lossless dispersive core is excluded. The status of the Boltzmann quantum horizon depends on the barrier: with exact Kerr scattering, the Hawking-temperature branch survives O1--O3, while super-Hawking reflection and large frequency-independent reflectivity are excluded.
+
+Open problems include: (i) an ultraviolet completion that fixes the condensate scale or the gradient coupling; (ii) the phase coherence of echoes across events, since delay jitter or phase dispersion would weaken coherent stacks; (iii) a microscopic origin of the Einstein--aether coefficients and a vortex description of the Kerr twist; (iv) multi-body superposition for binaries; (v) strong-field preferred-frame bounds, which require neutron-star sensitivities; and (vi) stacking O4/O5 binary-black-hole detections and third-generation Einstein Telescope / Cosmic Explorer observations, which are needed for a decisive test of the exact Kerr--Boltzmann branch.
+
+\begin{acknowledgments}
+This research has made use of data obtained from the Gravitational Wave Open Science Center, a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. The LHAASO constraints on GRB~221009A are taken from the published LHAASO Collaboration results.
+\end{acknowledgments}
+
+\bibliography{references}
+
+\end{document}
